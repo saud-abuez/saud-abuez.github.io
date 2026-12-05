@@ -56,7 +56,8 @@ def layout(title, desc, body, root, path, jsonld=None, og_image=True):
     nav = f"""
       <a href="{root}index.html">الرئيسية</a>
       <a href="{root}index.html#sections">الأقسام</a>
-      <a href="{root}about.html">عن الشاعر</a>
+      <a href="{root}biography.html">سيرة الشاعر</a>
+      <a href="{root}about.html">عن الديوان</a>
       <a href="{root}contact.html">اتصل بنا</a>"""
     sec_links = "".join(f'<li><a href="{root}sections/{s["slug"]}.html">{esc(s["title"])}</a></li>' for s in sections)
     return f"""<!DOCTYPE html>
@@ -108,7 +109,8 @@ def layout(title, desc, body, root, path, jsonld=None, og_image=True):
     <div>
       <h2>الموقع</h2>
       <ul>
-        <li><a href="{root}about.html">عن الشاعر والديوان</a></li>
+        <li><a href="{root}biography.html">سيرة الشاعر</a></li>
+        <li><a href="{root}about.html">عن الديوان والموقع</a></li>
         <li><a href="{root}contact.html">اتصل بنا</a></li>
         <li><a href="{root}privacy.html">سياسة الخصوصية</a></li>
         <li><a href="{root}terms.html">الشروط وإخلاء المسؤولية</a></li>
@@ -203,7 +205,7 @@ home = f"""
 <section class="wrap block about-strip">
   <h2 class="h-sec">عن الديوان</h2>
   <p>«{SITE_NAME}» ديوان يضم قصائد الشاعر {esc(POET)} ({esc(NICK)}). أُنشئ هذا الموقع لحفظ القصائد وتسهيل قراءتها ومشاركتها، وقد نُقلت النصوص كما وردت في الديوان.</p>
-  <p><a class="btn" href="about.html">اقرأ المزيد عن الشاعر</a></p>
+  <p><a class="btn" href="biography.html">اقرأ سيرة الشاعر</a> <a class="btn ghost" href="about.html">عن الديوان</a></p>
 </section>
 """
 ld_home = {"@context": "https://schema.org", "@type": "WebSite", "name": SITE_NAME, "url": SITE_URL + "/", "inLanguage": "ar",
@@ -283,14 +285,14 @@ write("index.html", hp)
 sec_list = "".join(f'<li><a href="sections/{s["slug"]}.html">{esc(s["title"])}</a> — {n_poems(len(s["poems"]))}</li>' for s in sections)
 about = f"""
 <div class="wrap page-head">
-  {crumbs([("الرئيسية","index.html"),("عن الشاعر",None)])}
-  <h1>عن الشاعر والديوان</h1>
+  {crumbs([("الرئيسية","index.html"),("عن الديوان",None)])}
+  <h1>عن الديوان والموقع</h1>
 </div>
 <div class="wrap prose about-grid">
   <img class="portrait" src="assets/portrait.jpg" width="320" height="320" loading="lazy" alt="الشاعر {esc(POET)}">
   <div>
     <h2>الشاعر</h2>
-    <p>الشاعر <strong>{esc(POET)}</strong>، ويُعرف بلقب <strong>({esc(NICK)})</strong>.</p>
+    <p>الشاعر <strong>{esc(POET)}</strong>، ويُعرف بلقب <strong>({esc(NICK)})</strong>. للاطلاع على نشأته ومسيرته اقرأ <a href="biography.html">سيرة الشاعر</a>.</p>
     <h2>الديوان</h2>
     <p>«{SITE_NAME}» مجموعة قصائد الشاعر، جُمعت في ديوان واحد وقُسّمت إلى أقسام بحسب موضوعاتها. يضم الديوان {n_poems(TOTAL_POEMS)} و{n_verses(TOTAL_VERSES)}.</p>
     <h2>أقسام الديوان</h2>
@@ -300,7 +302,58 @@ about = f"""
     <p>لتصحيح خطأ طباعي أو للتواصل معنا زر صفحة <a href="contact.html">اتصل بنا</a>.</p>
   </div>
 </div>"""
-write("about.html", layout(f"عن الشاعر والديوان | {SITE_NAME}", f"نبذة عن الشاعر {POET} ({NICK}) وعن ديوان قصيد وأقسامه.", about, "", "about.html"))
+write("about.html", layout(f"عن الديوان والموقع | {SITE_NAME}", f"نبذة عن الشاعر {POET} ({NICK}) وعن ديوان قصيد وأقسامه.", about, "", "about.html"))
+
+# ───────── سيرة الشاعر ─────────
+FULL = "محمد بن علي آل عمره الهادي بن زايد المري"
+bio_body = f"""
+<div class="wrap page-head">
+  {crumbs([("الرئيسية","index.html"),("سيرة الشاعر",None)])}
+  <h1>سيرة الشاعر {esc(FULL)}</h1>
+  <p class="lead">رجل عرفته الصحراء وعرفه الناس بالكرم والعزيمة والشجاعة، وجمع بين صنعة اليد وفطنة قصاص الأثر وحكمة الشاعر.</p>
+</div>
+<div class="wrap bio-grid">
+  <aside class="infobox" aria-label="بطاقة تعريفية">
+    <img class="portrait" src="assets/portrait.jpg" width="220" height="220" alt="الشاعر {esc(POET)}">
+    <dl>
+      <dt>الاسم</dt><dd>{esc(FULL)}</dd>
+      <dt>اللقب</dt><dd>{esc(NICK)}</dd>
+      <dt>المولد</dt><dd>صحراء الدهناء، عام 1955م</dd>
+      <dt>المهن</dt><dd>ميكانيكي سيارات، ثم قصاص أثر</dd>
+      <dt>الديوان</dt><dd><a href="index.html">{SITE_NAME}</a></dd>
+    </dl>
+  </aside>
+  <div class="prose bio">
+    <h2>المولد والنشأة</h2>
+    <p>وُلد الشاعر {esc(FULL)} في صحراء الدهناء عام 1955م، وعاش في كنف والديه، فتفتّحت عيناه على رحابة الصحراء وصفائها، وتعلّم من حياتها قيمًا لازمته طوال عمره: الصبر على الشدائد، والاعتماد على النفس، وإكرام الضيف، ونصرة المحتاج. وفي مثل هذه البيئة تتشكّل الرجولة وتُصقل الشخصية، فنشأ قوي العزم، حاضر الهمة، معروفًا بين أهله ومعارفه.</p>
+
+    <h2>صفاته وأخلاقه</h2>
+    <p>عُرف عن الشاعر الكرم والعزيمة والصبر والقوة والشجاعة، وحبّ المساعدة لكل محتاج. فلم يكن يردّ من قصده، ولا يتأخر عن نجدة من طلب العون، وكان يرى في خدمة الناس واجبًا قبل أن تكون معروفًا. وقد انعكست هذه الصفات في أخلاقه وفي أشعاره معًا، فجاءت قصائده في النصح والمروءة صادقةً من تجربة رجل عاش ما يقول.</p>
+
+    <h2>مهنته: ميكانيكي السيارات</h2>
+    <p>عمل الشاعر ميكانيكيًّا للسيارات، وكان من يحتاجه ذهب معه وأصلح له سيارته. ولم تكن المهنة عنده عملًا يُؤدّى فحسب، بل كانت وجهًا من وجوه المروءة؛ فكم من مسافر تعطّلت مركبته في الطريق فوجد عنده العون، وكم من محتاج لقي منه يدًا سبّاقة إلى الخير. وتشهد قصائده في «الجيب» على صلته الوثيقة بالسيارات والسفر بها، وعلى معرفته بالدروب والمسافات.</p>
+
+    <h2>رفقة الملك خالد ورحلات القنص</h2>
+    <p>التحق الشاعر برفقة الملك خالد بن عبدالعزيز (رحمه الله)، وكان يذهب معه في رحلات القنص. وهي رحلات لا يرافق فيها إلا من يوثق بخبرته وجَلَده وحسن صحبته، لما تتطلبه من معرفة بالصحراء وقدرة على تحمّل مشاقّها. وكان في تلك الرحلات مثالًا للرجل الأمين الصبور، يعرف قدر الصحبة ويحفظ للمجالس هيبتها.</p>
+
+    <h2>الصحبة مع الشاعر علي بن مرعي</h2>
+    <p>كان الشاعر رفيقًا خاصًّا للشاعر المعروف علي بن مرعي (غفر الله له)، وقد جمعتهما المودّة والمجالس والشعر. وفي هذا الديوان قصيدة موجهة إلى الوالد علي بن مرعي، فيها من الوفاء وصدق المحبة ما يدلّ على مكانة الصديق في قلبه، ويمكنك قراءتها في قسم <a href="sections/madh.html">قصائد المدح</a>.</p>
+
+    <h2>قصّاص الأثر</h2>
+    <p>ثم التحق بعمل قصاصي الأثر، وهو عمل يقوم على قراءة العلامات في الرمل والتراب وتتبّع الآثار بدقة وصبر، ولا يتقنه إلا من عرف الأرض وخبر دروبها. وكان له في هذا العمل مواقف بطولية في القبض على المجرمين، أظهر فيها شجاعته وفطنته وحرصه على الأمن، واستمر في ذلك حتى تقاعد منه.</p>
+
+    <h2>الشاعر وديوانه</h2>
+    <p>حياة الشاعر الحافلة بالصحراء والإبل والسيارات والرحلات والمجالس هي مادة قصائده. ففي ديوانه أقسام للنصح، والإبل، والوطنيات، والجيب، والمدح، وغيرها، يتحدث فيها بلسان رجل خبر الحياة وعرف الناس. ولقب <strong>({esc(NICK)})</strong> الذي عُرف به يشير إلى صلته بالإبل وأهلها، وهو القسم الذي ستجده في <a href="sections/ibil.html">قصائد الإبل</a>.</p>
+
+    <h2>خاتمة</h2>
+    <p>تجمع سيرة {esc(FULL)} بين صفاء البادية وجدّ العمل وشرف المهمة، وهي سيرة جديرة بأن تُروى وتُحفظ للأجيال. وقد أُنشئ هذا الموقع ليكون سجلًّا لقصائده وذكرى لمسيرته. نسأل الله أن يبارك في عمره وعمله ويجزيه خير الجزاء.</p>
+    <p><a class="btn" href="index.html#sections">تصفّح قصائد الديوان</a></p>
+  </div>
+</div>"""
+ld_bio = {"@context": "https://schema.org", "@type": "Person", "name": FULL, "alternateName": NICK,
+          "birthDate": "1955", "birthPlace": "صحراء الدهناء", "jobTitle": "شاعر", "inLanguage": "ar"}
+write("biography.html", layout(f"سيرة الشاعر {FULL} | {SITE_NAME}",
+    f"سيرة الشاعر {FULL} ({NICK}): مولده في صحراء الدهناء عام 1955، صفاته، عمله ميكانيكيًّا وقصاص أثر، ورفقته للملك خالد والشاعر علي بن مرعي.", bio_body, "", "biography.html", ld_bio))
 
 # ───────── اتصل بنا ─────────
 contact = f"""
@@ -382,7 +435,7 @@ nf = """
 write("404.html", layout(f"الصفحة غير موجودة | {SITE_NAME}", "الصفحة المطلوبة غير موجودة.", nf, "/", "404.html", og_image=False).replace('href="/assets', 'href="/assets').replace('href="//', 'href="/'))
 
 # ───────── sitemap / robots / ads.txt ─────────
-urls = [""] + [f"sections/{s['slug']}.html" for s in sections] + [f"poems/{p['id']:03d}.html" for p in all_poems if p["long"]] + ["about.html","contact.html","privacy.html","terms.html"]
+urls = [""] + [f"sections/{s['slug']}.html" for s in sections] + [f"poems/{p['id']:03d}.html" for p in all_poems if p["long"]] + ["biography.html","about.html","contact.html","privacy.html","terms.html"]
 sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(
     f"  <url><loc>{SITE_URL}/{u}</loc><lastmod>{TODAY.isoformat()}</lastmod></url>\n" for u in urls) + "</urlset>\n"
 write("sitemap.xml", sm)
